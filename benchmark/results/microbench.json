@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "method": {
+    "dtype": "float32",
+    "matmul": "2048 x 2048, 15 iterations, mean seconds per iteration",
+    "conv2d": "1x3x640x640 input, 64 output channels, 3x3 kernel, padding 1, 6 iterations",
+    "cpu_threads": 4,
+    "notes": "Microbenchmarks run on the same idle machine with tools/microbench.py; each backend uses its own supported torch build."
+  },
+  "results": [
+    {
+      "backend": "cpu",
+      "device": "Intel Core i7-8565U",
+      "torch": "2.11.0+cu126",
+      "matmul_ms": 80.35,
+      "matmul_gflops": 213.81,
+      "conv2d_ms": 34.73
+    },
+    {
+      "backend": "cuda",
+      "device": "NVIDIA GeForce MX150",
+      "torch": "2.11.0+cu126",
+      "matmul_ms": 18.73,
+      "matmul_gflops": 917.16,
+      "conv2d_ms": 8.69,
+      "conv2d_max_abs_diff_vs_cpu": 9.5367431640625e-06
+    },
+    {
+      "backend": "directml",
+      "device": "NVIDIA GeForce MX150",
+      "torch": "2.4.1+cpu",
+      "matmul_ms": 36.17,
+      "matmul_gflops": 475.02,
+      "conv2d_ms": 42.15,
+      "conv2d_max_abs_diff_vs_cpu": 1.049041748046875e-05
+    },
+    {
+      "backend": "directml",
+      "device": "Intel UHD Graphics 620",
+      "torch": "2.4.1+cpu",
+      "matmul_ms": 182.70,
+      "matmul_gflops": 94.03,
+      "conv2d_ms": 155.10,
+      "conv2d_max_abs_diff_vs_cpu": 9.5367431640625e-06
+    },
+    {
+      "backend": "cpu",
+      "device": "Intel Core i7-8565U (CPU baseline in the DirectML environment)",
+      "torch": "2.4.1+cpu",
+      "matmul_ms": 106.31,
+      "matmul_gflops": 161.60,
+      "conv2d_ms": 31.69
+    }
+  ],
+  "derived_speedups": {
+    "cuda_vs_cpu_2_11_matmul": 4.29,
+    "cuda_vs_cpu_2_11_conv2d": 4.00,
+    "directml_mx150_vs_cuda_matmul_slower": 1.93,
+    "directml_mx150_vs_cuda_conv2d_slower": 4.85,
+    "directml_uhd620_vs_cpu_2_4_1_matmul_slower": 1.72,
+    "directml_uhd620_vs_cpu_2_4_1_conv2d_slower": 4.90
+  },
+  "dtype_probe_on_mx150": {
+    "shape": "4096 x 4096 matmul, 4 iterations after 2 warmups, mean seconds",
+    "fp32_seconds": 0.1349,
+    "fp32_tflops": 1.02,
+    "fp16_seconds": 0.1316,
+    "fp16_tflops": 1.04,
+    "bf16_seconds": 0.2361,
+    "bf16_tflops": 0.58
+  }
+}

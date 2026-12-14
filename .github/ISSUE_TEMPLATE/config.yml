@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: MinerU 上游项目
+    url: https://github.com/opendatalab/MinerU
+    about: MinerU 本身的问题、模型与许可证请找上游 Opendatalab；本项目是独立社区增强。

@@ -1,0 +1,29 @@
+name: 功能建议 / Feature request
+description: 新的硬件、后端或使用场景
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 想解决什么问题
+      description: 例如：某款显卡无法启用 CUDA、需要 MinerU 新版本支持、需要 pipeline 后端切换等
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: 目标硬件与系统
+      placeholder: GPU/核显、显存、Windows 版本
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 你的想法或已有方案
+      description: 可附相关链接、实测数据或你已尝试过的配置
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我理解未实测的平台会在文档中标为“兼容目标/实验”，而不是已支持
+          required: true

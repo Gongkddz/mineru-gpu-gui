@@ -1,0 +1,60 @@
+# Local Python environments (never publish)
+.venv/
+.venv-*/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local GUI build artifacts; the EXE is distributed via GitHub Releases only
+build/
+dist/
+*.spec.bak
+*.exe
+*.dll
+*.sys
+*.msi
+*.msix
+*.zip
+
+# Local driver toolkit and diagnostic output
+tools/7zr.exe
+tools/NVIDIA-*.exe
+tools/backup/
+tools/install_logs/
+tools/release/
+tools/diagnostics*.json
+gpu_diagnostics.json
+*.log
+
+# Local benchmark runs, copyrighted test PDFs and generated documents
+benchmark/runs/
+benchmark/samples/
+benchmark/*.json
+benchmark/*.png
+*.pdf
+Lepton*/
+
+# Public benchmark data lives under benchmark/results; assets under docs/assets
+!benchmark/results/
+!benchmark/results/**
+
+# Research / agent scratch and local instructions
+.tavily/
+.claude/
+AGENTS.md
+CLAUDE.md
+docs/assets/_*_preview.png
+
+# Local-only copies of third-party source used while patching
+third_party/vlm_analyze.py.orig
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

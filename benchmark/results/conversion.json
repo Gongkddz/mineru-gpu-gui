@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "benchmark": "full-pipeline conversion, 2 pages",
+  "sample": "Lepton product brochure, first 2 pages (copyrighted sample is not redistributed)",
+  "backend": "hybrid-engine",
+  "effort": "medium (MinerU default)",
+  "vlm_engine": "transformers",
+  "vlm_batch_size": 1,
+  "mineru": "3.4.0",
+  "transformers": "4.57.6",
+  "hardware": {
+    "cpu": "Intel Core i7-8565U (4 cores / 8 threads)",
+    "gpu": "NVIDIA GeForce MX150, 4 GB",
+    "igpu": "Intel UHD Graphics 620",
+    "ram_gb": 16,
+    "os": "Windows 11"
+  },
+  "software": {
+    "nvidia_driver": "582.78 (32.0.15.8278, CUDA 13.0)",
+    "torch": "2.11.0+cu126",
+    "torchvision": "0.26.0+cu126"
+  },
+  "runs": [
+    {
+      "id": "cpu_float32",
+      "device": "cpu",
+      "vlm_dtype": "float32",
+      "total_seconds": 349.57,
+      "vlm_predict_seconds": 295.25,
+      "markdown_sha256": "af063307386cf3cdcde1bec70d551efbe59654e19a63c9f2cc1e3cdc90404988"
+    },
+    {
+      "id": "cuda_bf16_auto",
+      "device": "cuda",
+      "vlm_dtype": "bfloat16 (dtype=auto)",
+      "total_seconds": 714.41,
+      "vlm_predict_seconds": 653.75,
+      "markdown_sha256": "aa7021207cf8052f8e2622b84214f9d25def5ec2e75c08fcc978238998b24cc4"
+    },
+    {
+      "id": "cuda_fp16",
+      "device": "cuda",
+      "vlm_dtype": "float16",
+      "total_seconds": 211.56,
+      "vlm_predict_seconds": 162.14,
+      "markdown_sha256": "aa7021207cf8052f8e2622b84214f9d25def5ec2e75c08fcc978238998b24cc4"
+    }
+  ],
+  "speedups": {
+    "cuda_fp16_vs_cpu_float32_total": 1.65,
+    "cuda_fp16_vs_cpu_float32_vlm": 1.82,
+    "cuda_fp16_vs_bf16_auto_total": 3.38,
+    "cuda_fp16_vs_cpu_float32_precise": 1.652,
+    "cuda_fp16_vs_bf16_auto_precise": 3.377,
+    "cuda_fp16_vs_cpu_float32_vlm_precise": 1.821
+  },
+  "consistency": {
+    "gpu_bf16_vs_gpu_fp16_markdown": "byte-identical",
+    "cpu_float32_vs_gpu_fp16_text_similarity": 0.9999,
+    "cpu_vs_gpu_difference": "one heading-level character (# vs ##); 5 extracted images identical",
+    "images_per_run": 5,
+    "images_set_sha256": "1658bf947dc3899f"
+  },
+  "notes": [
+    "Single run per configuration; timing includes Python/mineru startup, model loading, inference and output post-processing inside the GUI worker.",
+    "GPU peak dedicated VRAM observed: about 4005 MiB of 4096 MiB.",
+    "Original run logs contain absolute local paths and are not published; the summary JSON is derived directly from the run result files.",
+    "The source PDF and generated Markdown/images are not redistributed because the sample is a third-party product brochure."
+  ]
+}
